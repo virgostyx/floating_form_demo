@@ -1,0 +1,67 @@
+<%= form_with(model: user, class: "max-w-2xl mx-auto") do |form| %>
+  <% if user.errors.any? %>
+    <div class="bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 mb-6">
+      <h2 class="font-bold text-lg mb-2"><%= pluralize(user.errors.count, "erreur") %> empêche l'enregistrement :</h2>
+      <ul class="list-disc list-inside">
+        <% user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="bg-white shadow-lg rounded-lg p-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">
+      <%= user.new_record? ? "Créer un utilisateur" : "Modifier l'utilisateur" %>
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <%= form.floating_text_field :first_name, label: "Prénom", required: true %>
+      <%= form.floating_text_field :last_name, label: "Nom", required: true %>
+    </div>
+
+    <%= form.floating_email_field :email, label: "Adresse email", required: true %>
+
+    <%= form.floating_telephone_field :phone, label: "Téléphone" %>
+
+    <%= form.floating_date_field :birth_date, label: "Date de naissance" %>
+
+    <%= form.floating_select :country,
+                             [
+                               %w[France FR],
+                               %w[Belgique BE],
+                               %w[Suisse CH],
+                               %w[Luxembourg LU],
+                               %w[Canada CA]
+                             ],
+                             {},
+                             { label: "Pays", required: true } %>
+
+    <%= form.floating_text_area :bio, label: "Biographie", rows: 5 %>
+
+    <div class="border-t pt-6 mt-6">
+      <h3 class="text-lg font-semibold text-gray-700 mb-4">Mot de passe</h3>
+
+      <%= form.floating_password_field :password,
+                                       label: user.new_record? ? "Mot de passe" : "Nouveau mot de passe",
+                                       required: user.new_record?,
+                                       autocomplete: "new-password" %>
+
+      <%= form.floating_password_field :password_confirmation,
+                                       label: "Confirmation du mot de passe",
+                                       required: user.new_record?,
+                                       autocomplete: "new-password" %>
+
+      <% unless user.new_record? %>
+        <p class="text-sm text-gray-500 mt-2">
+          Laissez vide si vous ne souhaitez pas changer le mot de passe
+        </p>
+      <% end %>
+    </div>
+
+    <div class="flex gap-4 mt-8">
+      <%= form.submit class: "flex-1 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium cursor-pointer" %>
+      <%= link_to "Annuler", users_path, class: "flex-1 bg-gray-200 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-300 transition-colors font-medium text-center" %>
+    </div>
+  </div>
+<% end %>
